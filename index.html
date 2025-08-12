@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>FM.AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Alerta Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 30px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    .modal-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .modal-titulo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .modal-texto {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .modal-ok {
+      background-color: #004aad;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .modal-ok:hover {
+      background-color: #003680;
+    }
+
+    .modal-erro .modal-icon {
+      color: #ff9800;
+    }
+
+    .modal-sucesso .modal-icon {
+      color: #28a745;
+    }
+  </style>
+
+  <script>
+    function validar() {
+      const usuario = document.querySelector('input[name="username"]').value;
+      const senha = document.querySelector('input[name="password"]').value;
+
+      const usuarioCorreto = "Funcionario";
+      const senhaCorreta = "12345678";
+
+      if (usuario === usuarioCorreto && senha === senhaCorreta) {
+        mostrarModal("✅", "Login realizado com sucesso!", `Bem-vindo, ${usuario}!`, "sucesso");
+
+        setTimeout(() => {
+          window.location.href = `logado.html?usuario=${encodeURIComponent(usuario)}`;
+        }, 2000);
+      } else {
+        mostrarModal("⚠️", "Usuário ou senha inválidos", "Verifique suas credenciais e tente novamente.", "erro");
+      }
+
+      return false;
+    }
+
+    function mostrarModal(icone, titulo, texto, tipo) {
+      const modal = document.getElementById("modalAlerta");
+      const icon = modal.querySelector(".modal-icon");
+      const title = modal.querySelector(".modal-titulo");
+      const message = modal.querySelector(".modal-texto");
+
+      icon.textContent = icone;
+      title.textContent = titulo;
+      message.innerHTML = texto;
+
+      modal.classList.remove("modal-erro", "modal-sucesso");
+      modal.classList.add(`modal-${tipo}`);
+      modal.style.display = "flex";
+    }
+
+    function fecharModal() {
+      document.getElementById("modalAlerta").style.display = "none";
+    }
+  </script>
+</head>
+
+
+<body class="login-page">
+  <div class="login-box">
+    <h1>Bem-vindo ao Fluxmind</h1>
+    <p>Faça login para continuar</p>
+
+
+    <form action="logado.html" method="get" onsubmit="return validar()">
+      <input type="text" name="username" placeholder="Usuário" required />
+      <input type="password" name="password" placeholder="Senha" required />
+      <button type="submit" class="login-btn">Entrar</button>
+    </form>
+  </div>
+
+  <div id="modalAlerta" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-icon">⚠️</div>
+      <h2 class="modal-titulo">Aviso</h2>
+      <p class="modal-texto">Mensagem do sistema</p>
+      <button onclick="fecharModal()" class="modal-ok">Ok</button>
+    </div>
+  </div>
+
+  <
+</body>
+</html>

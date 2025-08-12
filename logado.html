@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FM.AI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="shortcut icon" type="image/x-icon" href="img/logo.png" />
+
+  <style>
+    /* Layout da prof-area com flexbox para alinhar imagem e texto lado a lado */
+    .prof-area {
+      display: flex;
+      align-items: center;
+      gap: 12px; /* Espaço entre imagem e texto */
+      padding: 10px;
+      box-sizing: border-box;
+      color: white !important;
+      min-height: 50px;
+      background: linear-gradient(#1d3e94, #98469b, #68226d);
+      border-radius: 6px;
+      overflow: visible !important;
+    }
+
+    /* Estilo da imagem do usuário */
+    .prof-area img.logado {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0; /* Impede a imagem de encolher */
+      border: 2px solid white;
+      box-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+    }
+
+    /* Estilo do nome do usuário */
+    .nome-usuario {
+      color: white !important;
+      font-weight: 600;
+      font-size: 16px;
+      user-select: none;
+      white-space: nowrap; /* Não quebra linha */
+      text-overflow: ellipsis;
+      overflow: hidden;
+      max-width: 150px; /* Limita o tamanho para evitar quebra */
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="video-container">
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="videos/videobg.mp4" type="video/mp4" />
+    </video>
+  </div>
+  
+  <div class="layout">
+
+  
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="img/Ícone FLUXMIND Transp.png" alt="Logo" class="logo-icon" />
+        <h1>HISTÓRICO</h1>
+      </div>
+
+      <nav class="chat-history">
+        <!-- histórico de chats aqui -->
+      </nav>
+
+      <div class="prof-area">
+        <img src="img/uicon.png" alt="Imagem teste" class="logado" />
+        <!-- Nome do usuário será inserido aqui -->
+      </div>
+    </aside>
+
+    <main class="main-content">
+     
+      <div class="logo-container">
+        <img src="img/Ícone FLUXMIND Transp.png" alt="Logo central" class="logo-central" />
+
+        <div class="Texto">
+          Qual a sua necessidade hoje? . . <span class="blink">.</span>
+        </div>
+
+        <form class="Chat">
+          <textarea class="chate" placeholder="Digite sua dúvida!..." required></textarea>
+          <label for="file-upload" class="attach-btn" title="Anexar arquivo">+</label>
+          <input type="file" id="file-upload" class="file-input" hidden />
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const usuario = urlParams.get('usuario');
+
+      if (usuario) {
+        const profArea = document.querySelector('.prof-area');
+        if (profArea) {
+          const nomeExistente = profArea.querySelector('.nome-usuario');
+          if (nomeExistente) nomeExistente.remove();
+
+          const nomeUsuario = document.createElement('div');
+          nomeUsuario.classList.add('nome-usuario');
+          nomeUsuario.textContent = `Olá, ${usuario}`;
+          profArea.appendChild(nomeUsuario);
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>
